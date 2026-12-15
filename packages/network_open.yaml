@@ -1,0 +1,23 @@
+# Network for the ready-made images (esp-web-flasher): no secrets built in.
+# After flashing, the board opens the WiFi access point "weather-station-xxxxxx"
+# (no password): join it and pick your WiFi in the page that opens (captive
+# portal), or send WiFi over USB with Improv serial.
+#
+# The API is unencrypted and OTA has no password, as with other ready-made
+# ESPHome images: anyone on your LAN can reach it. Build your own config
+# (weather-station.yaml + secrets.yaml) to set a key and passwords.
+
+esphome:
+  name_add_mac_suffix: true
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ap: {}   # SSID = device name with MAC suffix, no password
+
+captive_portal:
+
+improv_serial:

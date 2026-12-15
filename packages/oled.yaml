@@ -1,0 +1,198 @@
+# 128x64 I2C OLED (SSD1306 or SH1106) with four pages: overview, wind
+# compass, neighbour stations, receiver status. Pages rotate every 10 s.
+# vars: sda, scl, model (SSD1306_128X64 or SH1106_128X64)
+# A board file adds reset_pin etc. with  display: [{id: !extend oled, ...}]
+
+substitutions:
+  # Show "STALE" after this many seconds without a frame (sensor: every ~30 s).
+  stale_after_s: "180"
+
+web_server:
+  sorting_groups:
+    - id: grp_display
+      name: "Display"
+      sorting_weight: -10
+
+i2c:
+  - id: i2c_oled
+    sda: ${sda}
+    scl: ${scl}
+    frequency: 400kHz
+
+switch:
+  # OLED on/off (an always-on OLED slowly burns in).
+  - platform: template
+    id: oled_on
+    name: Display
+    icon: mdi:monitor
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    web_server: {sorting_group_id: grp_display, sorting_weight: 1}
+    turn_on_action:
+      - lambda: id(oled).turn_on();
+    turn_off_action:
+      - lambda: id(oled).turn_off();
+
+number:
+  - platform: template
+    id: oled_contrast
+    name: Display brightness
+    icon: mdi:brightness-6
+    min_value: 5
+    max_value: 100
+    step: 5
+    unit_of_measurement: "%"
+    optimistic: true
+    restore_value: true
+    initial_value: 80
+    web_server: {sorting_group_id: grp_display, sorting_weight: 2}
+    set_action:
+      - lambda: id(oled).set_contrast(x / 100.0f);
+
+button:
+  - platform: template
+    name: Next display page
+    icon: mdi:page-next-outline
+    web_server: {sorting_group_id: grp_display, sorting_weight: 3}
+    on_press:
+      - display.page.show_next: oled
+      - component.update: oled
+
+interval:
+  - interval: 10s
+    then:
+      - display.page.show_next: oled
+
+font:
+  - file: {type: gfonts, family: Roboto Condensed, weight: 700}
+    id: f_big
+    size: 30
+    glyphs: "-0123456789.°"
+  - file: {type: gfonts, family: Roboto Condensed, weight: 700}
+    id: f_mid
+    size: 16
+    glyphs: "-0123456789.%°NESWmhk/ "
+  - file: {type: gfonts, family: Roboto Condensed, weight: 400}
+    id: f_small
+    size: 11
+
+display:
+  - platform: ssd1306_i2c
+    i2c_id: i2c_oled
+    id: oled
+    model: ${model}
+    address: 0x3C
+    update_interval: 1s
+    pages:
+      # Page 1: overview ---------------------------------------------------
+      - id: page_now
+        lambda: |-
+          const bool have = id(station).has_frame();
+          const uint32_t age = have ? (millis() - id(station).get_last_frame_ms()) / 1000 : 0;
+
+          // Header: title left, age of the last frame right.
+          it.print(0, 0, id(f_small), "Outdoor");
+          if (!have)
+            it.print(127, 0, id(f_small), TextAlign::TOP_RIGHT, "waiting...");
+          else if (age > ${stale_after_s})
+            it.printf(127, 0, id(f_small), TextAlign::TOP_RIGHT, "STALE %um", (unsigned) (age / 60));
+          else
+            it.printf(127, 0, id(f_small), TextAlign::TOP_RIGHT, "%us ago", (unsigned) age);
+          it.horizontal_line(0, 13, 128);
+
+          if (!have || !id(out_temp).has_state()) {
+            it.print(64, 38, id(f_small), TextAlign::CENTER, "No data from sensor yet");
+            return;
+          }
+
+          // Temperature (big) and humidity.
+          it.printf(0, 15, id(f_big), "%.1f°", id(out_temp).state);
+          it.printf(127, 15, id(f_mid), TextAlign::TOP_RIGHT, "%.0f%%", id(out_hum).state);
+          if (id(dew_point).has_state())
+            it.printf(127, 33, id(f_small), TextAlign::TOP_RIGHT, "dew %.0f°", id(dew_point).state);
+          it.horizontal_line(0, 50, 128);
+
+          // Footer: wind and rain.
+          it.printf(0, 52, id(f_small), "%.1f km/h %s", id(wind_speed).state,
+                    esphome::emax_weather::emax_cardinal(id(wind_dir).state));
+          it.printf(127, 52, id(f_small), TextAlign::TOP_RIGHT, "%.1f mm", id(rain_total).state);
+
+      # Page 2: wind compass -----------------------------------------------
+      - id: page_wind
+        lambda: |-
+          const int cx = 31, cy = 32, r = 28;
+          it.circle(cx, cy, r);
+          it.print(cx, cy - r + 1, id(f_small), TextAlign::TOP_CENTER, "N");
+          for (int a = 0; a < 360; a += 45) {  // ticks
+            const float rad = a * M_PI / 180.0f;
+            it.line(cx + (r - 3) * sinf(rad), cy - (r - 3) * cosf(rad), cx + r * sinf(rad), cy - r * cosf(rad));
+          }
+          if (!id(wind_dir).has_state()) {
+            it.print(66, 28, id(f_small), "no data");
+            return;
+          }
+          // Needle points to where the wind comes FROM.
+          const float d = id(wind_dir).state;
+          const float rad = d * M_PI / 180.0f;
+          const int tx = cx + (r - 6) * sinf(rad), ty = cy - (r - 6) * cosf(rad);
+          it.line(cx, cy, tx, ty);
+          it.filled_circle(tx, ty, 3);
+          it.filled_circle(cx, cy, 2);
+
+          it.printf(127, 0, id(f_small), TextAlign::TOP_RIGHT, "%s %.0f°",
+                    esphome::emax_weather::emax_cardinal(d), d);
+          it.printf(127, 14, id(f_mid), TextAlign::TOP_RIGHT, "%.1f", id(wind_speed).state);
+          it.print(66, 18, id(f_small), "avg");
+          if (id(wind_gust).has_state()) {
+            it.printf(127, 33, id(f_mid), TextAlign::TOP_RIGHT, "%.1f", id(wind_gust).state);
+            it.print(66, 37, id(f_small), "gust");
+          }
+          it.print(127, 52, id(f_small), TextAlign::TOP_RIGHT, "km/h");
+
+      # Page 3: neighbour stations -----------------------------------------
+      - id: page_neighbours
+        lambda: |-
+          using esphome::emax_weather::EmaxWeather;
+          it.print(0, 0, id(f_small), "Neighbours");
+          it.horizontal_line(0, 13, 128);
+          int y = 15, shown = 0;
+          for (auto *s : EmaxWeather::instances()) {
+            if (!s->is_slot())
+              continue;
+            shown++;
+            if (!s->is_assigned()) {
+              it.printf(0, y, id(f_small), "%d: free", shown);
+            } else if (!s->has_frame()) {
+              it.printf(0, y, id(f_small), "%d: id %u waiting", shown, s->get_station_id());
+            } else {
+              const auto &r = s->get_last_reading();
+              it.printf(0, y, id(f_small), "%d: id %u", shown, r.id);
+              it.printf(127, y, id(f_small), TextAlign::TOP_RIGHT, "%.1f° %u%%", r.temperature_c, r.humidity);
+            }
+            y += 12;
+            if (y > 52)
+              break;
+          }
+          if (shown == 0)
+            it.print(0, 15, id(f_small), "no slots configured");
+
+      # Page 4: receiver status --------------------------------------------
+      - id: page_status
+        lambda: |-
+          it.print(0, 0, id(f_small), "Receiver");
+          it.horizontal_line(0, 13, 128);
+          const float rssi = id(station).get_last_rssi();
+          if (std::isnan(rssi))
+            it.print(0, 15, id(f_small), "433 MHz: no frame yet");
+          else
+            it.printf(0, 15, id(f_small), "433 MHz: %.0f dBm", rssi);
+          it.printf(0, 27, id(f_small), "Frames %u  err %u", (unsigned) id(station).get_frames_received(),
+                    (unsigned) id(station).get_checksum_errors());
+          if (id(wifi_ip).has_state() && !id(wifi_ip).state.empty())
+            it.printf(0, 39, id(f_small), "%s", id(wifi_ip).state.c_str());
+          else
+            it.print(0, 39, id(f_small), "WiFi: not connected");
+          if (id(wifi_rssi).has_state())
+            it.printf(127, 39, id(f_small), TextAlign::TOP_RIGHT, "%.0f dBm", id(wifi_rssi).state);
+          it.printf(0, 51, id(f_small), "Up %uh %02um", (unsigned) (millis() / 3600000),
+                    (unsigned) (millis() / 60000 % 60));

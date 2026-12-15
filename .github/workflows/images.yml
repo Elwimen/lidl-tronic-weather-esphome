@@ -1,0 +1,102 @@
+name: Build images
+
+# Builds the ready-made images in firmware/images.json and publishes them with
+# flasher.json on GitHub Pages, where esp-web-flasher picks them up
+# (https://elwimen.github.io/esp-web-flasher/).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ESPHOME_VERSION: "2026.11.3"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decoder host test
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -Icomponents/emax_weather -o tests/test_decode tests/test_decode.cpp
+          tests/test_decode tests/vectors_synth.txt
+
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.list.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "ids=$(python3 tools/build_images.py list)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: [test, matrix]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.matrix.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache ESPHome toolchains
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/esphome
+            ~/.platformio
+          key: esphome-${{ env.ESPHOME_VERSION }}-${{ matrix.id }}
+          restore-keys: esphome-${{ env.ESPHOME_VERSION }}-
+      - run: pip install "esphome==${ESPHOME_VERSION}"
+      - name: Compile
+        run: |
+          python3 tools/build_images.py gen "${{ matrix.id }}"
+          esphome compile "firmware/build/${{ matrix.id }}.yaml"
+          mkdir -p out
+          cp firmware/build/.esphome/build/weather-station/build/firmware.factory.bin "out/${{ matrix.id }}.bin"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-${{ matrix.id }}
+          path: out/${{ matrix.id }}.bin
+
+  pages:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !cancelled()
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: image-*
+          path: site/firmware
+          merge-multiple: true
+      - name: flasher.json and index
+        run: |
+          base="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          python3 tools/build_images.py manifest --base-url "$base" --out site
+          {
+            echo '<!DOCTYPE html><meta charset="utf-8"><title>lidl-tronic-weather-esphome images</title>'
+            echo '<h1>lidl-tronic-weather-esphome</h1>'
+            echo '<p>Flash with <a href="https://elwimen.github.io/esp-web-flasher/">esp-web-flasher</a>. Source: <a href="https://github.com/'"$GITHUB_REPOSITORY"'">GitHub</a>.</p><ul>'
+            for f in site/firmware/*.bin; do n=$(basename "$f"); echo "<li><a href=\"firmware/$n\">$n</a></li>"; done
+            echo '</ul><p><a href="flasher.json">flasher.json</a></p>'
+          } > site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

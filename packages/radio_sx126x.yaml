@@ -1,0 +1,39 @@
+# SX1261/SX1262/SX1268/LLCC68 set up for the Emax 433 MHz FSK frame.
+# vars: sck, miso, mosi, cs, rst, busy, dio1, hw (sx1262 ...),
+#       rf_switch (true = DIO2 drives the RF switch), tcxo (1_8V ... or NONE)
+# Needs substitution: frequency (main file).
+#
+# Frame (rtl_433 emax.c + RTL-SDR captures of a Lidl TRONIC HG11911):
+#   2-FSK NRZ, 90 us/bit = 11111 bit/s, deviation ~ +/-35 kHz,
+#   preamble FF FF AA AA AA AA AA, sync CA CA 54, then 32 data bytes.
+# Checked live on a LilyGO T3-S3 (SX1262) on 2026-12-14.
+
+spi:
+  clk_pin: ${sck}
+  mosi_pin: ${mosi}
+  miso_pin: ${miso}
+
+sx126x:
+  - id: radio
+    cs_pin: ${cs}
+    rst_pin: ${rst}
+    busy_pin: ${busy}
+    dio1_pin: ${dio1}
+    hw_version: ${hw}
+    rf_switch: ${rf_switch}
+    tcxo_voltage: ${tcxo}
+    tcxo_delay: 5ms
+    frequency: ${frequency}
+    modulation: FSK
+    bitrate: 11111
+    deviation: 35kHz
+    # Signal ~ 2 x (35 + 5.6) kHz = 81 kHz, plus room for frequency error.
+    bandwidth: 117_3kHz
+    shaping: NONE
+    preamble_size: 5
+    preamble_detect: 2   # 16-bit preamble detector
+    sync_value: [0xCA, 0xCA, 0x54]
+    payload_length: 32
+    crc_enable: false
+    whitening_enable: false
+    rx_start: true

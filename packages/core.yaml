@@ -1,0 +1,197 @@
+# Board-independent part: web UI and the station's entities.
+# Needs from the main file: substitutions name, friendly_name, station_id
+# (0 = not set), and a network package (network_secrets.yaml or
+# network_open.yaml).
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  project:
+    name: lidl.tronic_weather_esphome
+    version: "1.2"
+
+logger:
+  level: DEBUG
+
+web_server:
+  port: 80
+  version: 3
+  # Serve the UI's JavaScript from the device, so it works without internet.
+  local: true
+  log: true
+  sorting_groups:
+    - id: grp_weather
+      name: "Weather"
+      sorting_weight: -30
+    - id: grp_sensor
+      name: "Outdoor sensor"
+      sorting_weight: -20
+    - id: grp_device
+      name: "Receiver"
+      sorting_weight: 0
+
+emax_weather:
+  - id: station
+    # rtl_433 "id" of YOUR outdoor unit (0 = not set). Only the default: the
+    # "Station id" number below changes it at runtime and is kept in flash.
+    station_id: ${station_id}
+    repeat_window: 5s
+
+sensor:
+  - platform: emax_weather
+    emax_weather_id: station
+    temperature:
+      id: out_temp
+      name: Outdoor temperature
+      web_server: {sorting_group_id: grp_weather, sorting_weight: 1}
+    humidity:
+      id: out_hum
+      name: Outdoor humidity
+      web_server: {sorting_group_id: grp_weather, sorting_weight: 2}
+    wind_speed:
+      id: wind_speed
+      name: Wind speed
+      web_server: {sorting_group_id: grp_weather, sorting_weight: 4}
+    wind_gust:
+      id: wind_gust
+      name: Wind gust
+      web_server: {sorting_group_id: grp_weather, sorting_weight: 5}
+    wind_direction:
+      id: wind_dir
+      name: Wind direction
+      web_server: {sorting_group_id: grp_weather, sorting_weight: 6}
+      on_value:
+        - text_sensor.template.publish:
+            id: wind_compass
+            state: !lambda "return esphome::emax_weather::emax_cardinal(x);"
+    rain:
+      id: rain_total
+      name: Rain total
+      web_server: {sorting_group_id: grp_weather, sorting_weight: 8}
+    rssi:
+      id: rx_rssi
+      name: 433 MHz RSSI
+      web_server: {sorting_group_id: grp_sensor, sorting_weight: 1}
+    frames_received:
+      id: rx_frames
+      name: Frames received
+      web_server: {sorting_group_id: grp_sensor, sorting_weight: 2}
+    checksum_errors:
+      id: rx_errors
+      name: Checksum errors
+      web_server: {sorting_group_id: grp_sensor, sorting_weight: 3}
+
+  # Dew point from temperature + humidity (Magnus formula, Sonntag 1990
+  # constants; about +/-0.35 C for -45..60 C).
+  - platform: template
+    id: dew_point
+    name: Dew point
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 60s
+    web_server: {sorting_group_id: grp_weather, sorting_weight: 3}
+    lambda: |-
+      if (!id(out_temp).has_state() || !id(out_hum).has_state() || id(out_hum).state <= 0)
+        return {};
+      const float t = id(out_temp).state, rh = id(out_hum).state;
+      const float g = logf(rh / 100.0f) + 17.62f * t / (243.12f + t);
+      return 243.12f * g / (17.62f - g);
+
+  - platform: template
+    id: last_frame_age
+    name: Seconds since last frame
+    unit_of_measurement: s
+    icon: mdi:timer-sand
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: 10s
+    web_server: {sorting_group_id: grp_sensor, sorting_weight: 4}
+    lambda: |-
+      if (!id(station).has_frame())
+        return {};
+      return (millis() - id(station).get_last_frame_ms()) / 1000.0f;
+
+  - platform: wifi_signal
+    id: wifi_rssi
+    name: WiFi signal
+    update_interval: 60s
+    web_server: {sorting_group_id: grp_device, sorting_weight: 1}
+
+  - platform: uptime
+    name: Uptime
+    type: seconds
+    web_server: {sorting_group_id: grp_device, sorting_weight: 2}
+
+binary_sensor:
+  - platform: emax_weather
+    emax_weather_id: station
+    battery_low:
+      name: Sensor battery low
+      web_server: {sorting_group_id: grp_sensor, sorting_weight: 5}
+    pairing:
+      name: Sensor pairing
+      web_server: {sorting_group_id: grp_sensor, sorting_weight: 6}
+
+text_sensor:
+  - platform: emax_weather
+    emax_weather_id: station
+    last_frame:
+      name: Last frame
+      disabled_by_default: true
+      web_server: {sorting_group_id: grp_sensor, sorting_weight: 8}
+    station:
+      name: Station
+      web_server: {sorting_group_id: grp_sensor, sorting_weight: 7}
+
+  - platform: template
+    id: wind_compass
+    name: Wind direction (compass)
+    icon: mdi:compass-outline
+    web_server: {sorting_group_id: grp_weather, sorting_weight: 7}
+
+  # Every Emax station heard in the last 30 min: pick yours for Station id.
+  - platform: template
+    id: stations_heard
+    name: Stations heard
+    icon: mdi:radio-tower
+    entity_category: diagnostic
+    update_interval: 30s
+    web_server: {sorting_group_id: grp_sensor, sorting_weight: 9}
+    lambda: return esphome::emax_weather::EmaxWeather::heard_summary();
+
+  - platform: wifi_info
+    ip_address:
+      id: wifi_ip
+      name: IP address
+      web_server: {sorting_group_id: grp_device, sorting_weight: 3}
+
+  - platform: version
+    name: ESPHome version
+    hide_timestamp: true
+    web_server: {sorting_group_id: grp_device, sorting_weight: 4}
+
+number:
+  # Your outdoor unit's id, from "Stations heard" (compare the temperature
+  # with your base display). Kept in flash; the YAML value is the default.
+  - platform: template
+    id: station_id_number
+    name: Station id
+    icon: mdi:identifier
+    mode: box
+    min_value: 0
+    max_value: 4095
+    step: 1
+    optimistic: true
+    restore_value: true
+    initial_value: ${station_id}
+    entity_category: config
+    web_server: {sorting_group_id: grp_sensor, sorting_weight: 0}
+    on_value:
+      - lambda: id(station).change_station_id((uint16_t) x);
+
+button:
+  - platform: restart
+    name: Restart
+    web_server: {sorting_group_id: grp_device, sorting_weight: 9}

@@ -1,0 +1,1214 @@
+{
+ "meshtastic": "2c64d7e 2026-12-14",
+ "boards": {
+  "esp32/betafpv_900_tx_nano.yaml": {
+   "title": "betafpv_900_tx_nano",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32/hackerboxes-esp32-io.yaml": {
+   "title": "hackerboxes-esp32-io",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32/heltec-v1.yaml": {
+   "title": "Heltec V1",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent",
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "",
+   "active": "false"
+  },
+  "esp32/heltec-v2_0.yaml": {
+   "title": "Heltec V2.0",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent",
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "",
+   "active": "false"
+  },
+  "esp32/heltec-v2_1.yaml": {
+   "title": "Heltec V2.1",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": "false"
+  },
+  "esp32/heltec-wireless-bridge.yaml": {
+   "title": "heltec-wireless-bridge",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32/heltec-wsl-v2_1.yaml": {
+   "title": "heltec-wsl-v2_1",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32/m5stack-core.yaml": {
+   "title": "M5 Stack",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/m5stack-coreink.yaml": {
+   "title": "m5stack-coreink",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32/nano-g1.yaml": {
+   "title": "Nano G1",
+   "chip": "SX1262",
+   "oled": "SH1106_128X64",
+   "notes": [],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/nano-g1-sx127x.yaml": {
+   "title": "Nano G1",
+   "chip": "SX127x",
+   "oled": "SH1106_128X64",
+   "notes": [],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/nano-g1-explorer.yaml": {
+   "title": "Nano G1 Explorer",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/nano-g1-explorer-sx127x.yaml": {
+   "title": "Nano G1 Explorer",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/radiomaster_900_bandit.yaml": {
+   "title": "radiomaster_900_bandit",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32/radiomaster_900_bandit_nano.yaml": {
+   "title": "RadioMaster 900 Bandit Nano",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "2",
+   "active": "true"
+  },
+  "esp32/rak11200.yaml": {
+   "title": "RAK WisBlock 11200",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent",
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/station-g1.yaml": {
+   "title": "Station G1",
+   "chip": "SX1262",
+   "oled": "SH1106_128X64",
+   "notes": [],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/station-g1-sx127x.yaml": {
+   "title": "Station G1",
+   "chip": "SX127x",
+   "oled": "SH1106_128X64",
+   "notes": [],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/tbeam.yaml": {
+   "title": "LILYGO T-Beam",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/tbeam-sx127x.yaml": {
+   "title": "LILYGO T-Beam",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/tbeam-displayshield.yaml": {
+   "title": "LILYGO T-Beam",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/tbeam-displayshield-sx127x.yaml": {
+   "title": "LILYGO T-Beam",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/tbeam0_7.yaml": {
+   "title": "LILYGO T-Beam V0.7",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent",
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "",
+   "active": "false"
+  },
+  "esp32/tlora-v1.yaml": {
+   "title": "LILYGO T-LoRa V1",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": "false"
+  },
+  "esp32/tlora_v1_3.yaml": {
+   "title": "tlora_v1_3",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent",
+    "OLED left out: I2C pins missing or shared with the radio",
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32/tlora-v2.yaml": {
+   "title": "LILYGO T-LoRa V2",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent",
+    "OLED left out: I2C pins missing or shared with the radio",
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "",
+   "active": "false"
+  },
+  "esp32/tlora-v2-1-1_6.yaml": {
+   "title": "LILYGO T-LoRa V2.1-1.6",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/sugarcube.yaml": {
+   "title": "LILYGO T-LoRa V2.1-1.6",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32/trackerd.yaml": {
+   "title": "trackerd",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/CDEBYTE_EoRa-S3.yaml": {
+   "title": "EBYTE EoRa-S3",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32s3/EBYTE_ESP32-S3.yaml": {
+   "title": "EBYTE_ESP32-S3",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/thinknode_g3.yaml": {
+   "title": "thinknode_g3",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/thinknode_m2.yaml": {
+   "title": "ThinkNode M2",
+   "chip": "SX1262",
+   "oled": "SH1106_128X64",
+   "notes": [
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/thinknode_m5.yaml": {
+   "title": "ThinkNode M5",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/thinknode_m5-inkhud.yaml": {
+   "title": "thinknode_m5-inkhud",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/bpi_picow_esp32_s3.yaml": {
+   "title": "bpi_picow_esp32_s3",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/crowpanel-esp32s3-5-epaper.yaml": {
+   "title": "crowpanel-esp32s3-5-epaper",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/crowpanel-esp32s3-4-epaper.yaml": {
+   "title": "crowpanel-esp32s3-4-epaper",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/crowpanel-esp32s3-2-epaper.yaml": {
+   "title": "crowpanel-esp32s3-2-epaper",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/elecrow-adv-24-28-tft.yaml": {
+   "title": "Crowpanel Adv 2.4/2.8 TFT",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/elecrow-adv-35-tft.yaml": {
+   "title": "Crowpanel Adv 3.5 TFT",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/elecrow-adv1-43-50-70-tft.yaml": {
+   "title": "Crowpanel Adv 4.3/5.0/7.0 TFT",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/ESP32-S3-Pico.yaml": {
+   "title": "ESP32-S3-Pico",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/hackaday-communicator.yaml": {
+   "title": "hackaday-communicator",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/heltec_capsule_sensor_v3.yaml": {
+   "title": "heltec_capsule_sensor_v3",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/heltec-rc32.yaml": {
+   "title": "Heltec RC32",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec_sensor_hub.yaml": {
+   "title": "heltec_sensor_hub",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/heltec-v3.yaml": {
+   "title": "Heltec V3",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-v4.yaml": {
+   "title": "Heltec V4",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "RF front-end (LNA/PA) pins set for receive from Meshtastic's variant notes; not tested on this board"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-v4-tft.yaml": {
+   "title": "Heltec V4 TFT",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "RF front-end (LNA/PA) pins set for receive from Meshtastic's variant notes; not tested on this board",
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-v4-r8-oled.yaml": {
+   "title": "Heltec V4 R8",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "RF front-end (LNA/PA) pins set for receive from Meshtastic's variant notes; not tested on this board"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-v4-r8-tft.yaml": {
+   "title": "Heltec V4 R8 TFT",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "RF front-end (LNA/PA) pins set for receive from Meshtastic's variant notes; not tested on this board",
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-vision-master-e213.yaml": {
+   "title": "Heltec Vision Master E213",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-vision-master-e213-inkhud.yaml": {
+   "title": "heltec-vision-master-e213-inkhud",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/heltec-vision-master-e290.yaml": {
+   "title": "Heltec Vision Master E290",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-vision-master-e290-inkhud.yaml": {
+   "title": "heltec-vision-master-e290-inkhud",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/heltec-vision-master-t190.yaml": {
+   "title": "Heltec Vision Master T190",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-wireless-paper.yaml": {
+   "title": "Heltec Wireless Paper",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only",
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-wireless-paper-inkhud.yaml": {
+   "title": "heltec-wireless-paper-inkhud",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only",
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/heltec-wireless-paper-v1_0.yaml": {
+   "title": "Heltec Wireless Paper V1.0",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only",
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "3",
+   "active": "false"
+  },
+  "esp32s3/heltec-wireless-tracker.yaml": {
+   "title": "Heltec Wireless Tracker V1.1",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-wireless-tracker-V1-0.yaml": {
+   "title": "Heltec Wireless Tracker V1.0",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "3",
+   "active": "false"
+  },
+  "esp32s3/heltec-wireless-tracker-v2.yaml": {
+   "title": "Heltec Wireless Tracker V2",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "RF front-end (LNA/PA) pins set for receive from Meshtastic's variant notes; not tested on this board",
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/heltec-wsl-v3.yaml": {
+   "title": "Heltec Wireless Stick Lite V3",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/icarus.yaml": {
+   "title": "icarus",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/link32-s3-v1.yaml": {
+   "title": "link32-s3-v1",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "battery voltage left out (pin not on ADC1, shared, or no multiplier)"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/m5stack-cardputer-adv.yaml": {
+   "title": "m5stack-cardputer-adv",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/m5stack-cores3.yaml": {
+   "title": "m5stack-cores3",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/m5stack_solar_node.yaml": {
+   "title": "M5Stack SolarNode",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/mesh-tab-3-2-TN-resistive.yaml": {
+   "title": "mesh-tab-3-2-TN-resistive",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/mesh-tab-3-2-IPS-resistive.yaml": {
+   "title": "mesh-tab-3-2-IPS-resistive",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/mesh-tab-3-5-IPS-resistive.yaml": {
+   "title": "mesh-tab-3-5-IPS-resistive",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/mesh-tab-3-5-TN-resistive.yaml": {
+   "title": "mesh-tab-3-5-TN-resistive",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/mesh-tab-3-2-IPS-capacitive.yaml": {
+   "title": "mesh-tab-3-2-IPS-capacitive",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/mesh-tab-3-5-IPS-capacitive.yaml": {
+   "title": "mesh-tab-3-5-IPS-capacitive",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/mesh-tab-4-0-IPS-capacitive.yaml": {
+   "title": "mesh-tab-4-0-IPS-capacitive",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/mini-epaper-s3.yaml": {
+   "title": "LILYGO Mini ePaper S3 E-Ink",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/mini-epaper-s3-inkhud.yaml": {
+   "title": "mini-epaper-s3-inkhud",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/nibble-esp32.yaml": {
+   "title": "nibble-esp32",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/nugget-s3-lora.yaml": {
+   "title": "nugget-s3-lora",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/rak3312.yaml": {
+   "title": "RAK3312",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/rak3112.yaml": {
+   "title": "rak3112",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/rak_wismesh_tap_v2.yaml": {
+   "title": "RAK WisMesh Tap V2",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/rak_wismesh_tap_v2-tft.yaml": {
+   "title": "RAK WisMesh Tap V2",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/seeed_wio_tracker_L2.yaml": {
+   "title": "Seeed Wio Tracker L2",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/seeed_wio_tracker_L2-tft.yaml": {
+   "title": "Seeed Wio Tracker L2",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/seeed-xiao-s3.yaml": {
+   "title": "Seeed Xiao ESP32-S3",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32s3/station-g2.yaml": {
+   "title": "Station G2",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "2",
+   "active": "true"
+  },
+  "esp32s3/station-g3.yaml": {
+   "title": "Station G3",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "RF front-end (LNA/PA) pins set for receive from Meshtastic's variant notes; not tested on this board",
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "2",
+   "active": "true"
+  },
+  "esp32s3/t-beam-1w.yaml": {
+   "title": "LILYGO T-Beam 1W",
+   "chip": "SX1262",
+   "oled": "SH1106_128X64",
+   "notes": [],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/t-beam-bpf.yaml": {
+   "title": "LILYGO T-Beam BPF",
+   "chip": "SX127x",
+   "oled": "SH1106_128X64",
+   "notes": [],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32s3/t-connect-pro.yaml": {
+   "title": "LILYGO T-Connect Pro",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32s3/t-deck.yaml": {
+   "title": "LILYGO T-Deck",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/t-deck-tft.yaml": {
+   "title": "LILYGO T-Deck",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/t-deck-pro.yaml": {
+   "title": "LILYGO T-Deck Pro",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/t-deck-pro-inkhud.yaml": {
+   "title": "LILYGO T-Deck Pro",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/t-eth-elite.yaml": {
+   "title": "t-eth-elite",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/t-eth-elite-sx127x.yaml": {
+   "title": "t-eth-elite",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/t-watch-s3.yaml": {
+   "title": "LILYGO T-Watch S3",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/t-watch-ultra.yaml": {
+   "title": "T-Watch Ultra",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/t-watch-ultra-tft.yaml": {
+   "title": "T-Watch Ultra",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/t5s3_epaper_inkhud.yaml": {
+   "title": "LilyGo T5 E-paper S3 Pro V2 InkHUD",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/t5s3-epaper-v1.yaml": {
+   "title": "LilyGo T5 E-paper S3 Pro V1",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/t5s3-epaper-v2.yaml": {
+   "title": "LilyGo T5 E-paper S3 Pro V2",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/tbeam-s3-core.yaml": {
+   "title": "LILYGO T-Beam Supreme",
+   "chip": "SX1262",
+   "oled": "SH1106_128X64",
+   "notes": [],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/tlora-pager.yaml": {
+   "title": "LILYGO T-LoRa Pager",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/tlora-pager-tft.yaml": {
+   "title": "LILYGO T-LoRa Pager",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/tlora-t3s3-epaper.yaml": {
+   "title": "LILYGO T-LoRa T3-S3 E-Ink",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/tlora-t3s3-epaper-sx127x.yaml": {
+   "title": "LILYGO T-LoRa T3-S3 E-Ink",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/tlora-t3s3-epaper-inkhud.yaml": {
+   "title": "tlora-t3s3-epaper-inkhud",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/tlora-t3s3-epaper-inkhud-sx127x.yaml": {
+   "title": "tlora-t3s3-epaper-inkhud",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32s3/tlora-t3s3-v1.yaml": {
+   "title": "LILYGO T-LoRa T3-S3",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/tlora-t3s3-v1-sx127x.yaml": {
+   "title": "LILYGO T-LoRa T3-S3",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32s3/unphone.yaml": {
+   "title": "unPhone",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32s3/unphone-tft.yaml": {
+   "title": "unPhone",
+   "chip": "SX127x",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "3",
+   "active": "true"
+  },
+  "esp32s3/visualizer-hub75.yaml": {
+   "title": "visualizer-hub75",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32c3/ai-c3.yaml": {
+   "title": "ai-c3",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32c3/ai-c3-sx127x.yaml": {
+   "title": "ai-c3",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32c3/hackerboxes-esp32c3-oled.yaml": {
+   "title": "hackerboxes-esp32c3-oled",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32c3/heltec-ht62-esp32c3-sx1262.yaml": {
+   "title": "Heltec HT62",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32c3/heltec-hru-3601.yaml": {
+   "title": "heltec-hru-3601",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [],
+   "support": "",
+   "active": ""
+  },
+  "esp32c3/m5stack-stamp-c3.yaml": {
+   "title": "m5stack-stamp-c3",
+   "chip": "SX127x",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "",
+   "active": ""
+  },
+  "esp32c6/heltec-rcc6.yaml": {
+   "title": "Heltec RCC6",
+   "chip": "SX1262",
+   "oled": "-",
+   "notes": [
+    "display not supported here (TFT/e-paper); web UI and Home Assistant only"
+   ],
+   "support": "1",
+   "active": "true"
+  },
+  "esp32c6/tlora-c6.yaml": {
+   "title": "LilyGo T3-C6",
+   "chip": "SX1262",
+   "oled": "SSD1306_128X64",
+   "notes": [
+    "OLED not declared by Meshtastic (detected at runtime there): assumed SSD1306 on I2C_SDA/SCL; harmless if absent"
+   ],
+   "support": "1",
+   "active": "true"
+  }
+ }
+}

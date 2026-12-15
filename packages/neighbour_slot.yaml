@@ -1,0 +1,76 @@
+# One "neighbour slot": takes the first Emax-protocol station (weather station
+# or temp/hum-only sensor) that the main station_id block and the other slots
+# don't take, after hearing it in two separate bursts. The claim is kept in
+# flash across reboots; the "Release" button frees the slot again.
+#
+# Include from the main file:
+#   packages:
+#     nb1: !include {file: neighbour_slot.yaml, vars: {n: "1"}}
+#
+# Entities that a station type does not send (e.g. wind for a temp/hum-only
+# sensor) stay "unknown" in Home Assistant.
+
+web_server:
+  sorting_groups:
+    - id: grp_nb${n}
+      name: "Neighbour ${n}"
+      sorting_weight: ${n}
+
+emax_weather:
+  - id: nb${n}
+    auto_assign: true
+
+sensor:
+  - platform: emax_weather
+    emax_weather_id: nb${n}
+    temperature:
+      id: nb${n}_temp
+      name: Neighbour ${n} temperature
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 1}
+    humidity:
+      name: Neighbour ${n} humidity
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 2}
+    wind_speed:
+      name: Neighbour ${n} wind speed
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 3}
+    wind_gust:
+      name: Neighbour ${n} wind gust
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 4}
+    wind_direction:
+      name: Neighbour ${n} wind direction
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 5}
+    rain:
+      name: Neighbour ${n} rain total
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 6}
+    uv_index:
+      name: Neighbour ${n} UV index
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 7}
+    illuminance:
+      name: Neighbour ${n} illuminance
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 8}
+    rssi:
+      name: Neighbour ${n} RSSI
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 10}
+
+binary_sensor:
+  - platform: emax_weather
+    emax_weather_id: nb${n}
+    battery_low:
+      name: Neighbour ${n} battery low
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 9}
+
+text_sensor:
+  - platform: emax_weather
+    emax_weather_id: nb${n}
+    station:
+      name: Neighbour ${n} station
+      web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 0}
+
+button:
+  - platform: template
+    name: Neighbour ${n} release
+    icon: mdi:link-variant-off
+    entity_category: config
+    web_server: {sorting_group_id: "grp_nb${n}", sorting_weight: 11}
+    on_press:
+      - lambda: id(nb${n}).release();

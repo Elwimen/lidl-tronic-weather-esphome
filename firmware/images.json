@@ -1,0 +1,18 @@
+{
+  "comment": "Ready-made images for esp-web-flasher. board = file in boards/. Built by .github/workflows/images.yml.",
+  "images": [
+    {"id": "tlora-t3s3-v1", "board": "esp32s3/tlora-t3s3-v1.yaml", "name": "LilyGO T3-S3 (SX1262)", "tested": true},
+    {"id": "heltec-v3", "board": "esp32s3/heltec-v3.yaml", "name": "Heltec WiFi LoRa 32 V3"},
+    {"id": "heltec-v4", "board": "esp32s3/heltec-v4.yaml", "name": "Heltec WiFi LoRa 32 V4"},
+    {"id": "heltec-v2_1", "board": "esp32/heltec-v2_1.yaml", "name": "Heltec WiFi LoRa 32 V2.1 (SX1276)"},
+    {"id": "heltec-wsl-v3", "board": "esp32s3/heltec-wsl-v3.yaml", "name": "Heltec Wireless Stick Lite V3"},
+    {"id": "heltec-wireless-tracker", "board": "esp32s3/heltec-wireless-tracker.yaml", "name": "Heltec Wireless Tracker V1.1"},
+    {"id": "tbeam", "board": "esp32/tbeam.yaml", "name": "LilyGO T-Beam (SX1262)"},
+    {"id": "tbeam-sx127x", "board": "esp32/tbeam-sx127x.yaml", "name": "LilyGO T-Beam (SX1276)"},
+    {"id": "tbeam-s3-core", "board": "esp32s3/tbeam-s3-core.yaml", "name": "LilyGO T-Beam Supreme (S3)"},
+    {"id": "tlora-v2-1-1_6", "board": "esp32/tlora-v2-1-1_6.yaml", "name": "LilyGO T-LoRa V2.1-1.6 (SX1276)"},
+    {"id": "station-g2", "board": "esp32s3/station-g2.yaml", "name": "B&Q Station G2"},
+    {"id": "rak3312", "board": "esp32s3/rak3312.yaml", "name": "RAK3312 (WisBlock ESP32-S3)"},
+    {"id": "seeed-xiao-s3", "board": "esp32s3/seeed-xiao-s3.yaml", "name": "Seeed XIAO ESP32-S3 + Wio-SX1262"}
+  ]
+}

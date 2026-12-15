@@ -1,0 +1,38 @@
+# Lidl TRONIC / Auriol HG11911 (and other Emax-protocol) weather station
+# receiver for ESPHome, on a Meshtastic-style LoRa board. RECEIVE ONLY.
+#
+# 1. Pick your board in packages -> board (list: boards/INDEX.md).
+# 2. Copy secrets.yaml.example to secrets.yaml and fill in WiFi.
+# 3. esphome run weather-station.yaml
+# 4. Set "Station id" in the web UI (http://<device>/) from "Stations heard".
+#
+# Needs ESPHome >= 2025.7.0 (sx126x/sx127x components). Tested: 2026.11.3.
+
+substitutions:
+  name: weather-station
+  friendly_name: Weather station
+  # Your outdoor unit's id (0 = not set). The "Stations heard" sensor and the
+  # log list every id heard; rtl_433 shows the same number. It changes after
+  # a battery swap or re-pairing. This is the default for a fresh device: the
+  # "Station id" number in the web UI / Home Assistant changes it later.
+  station_id: "0"
+  frequency: 433.92MHz
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [emax_weather]
+  # Or without cloning this repository:
+  # - source: github://<owner>/lidl-tronic-weather-esphome@main
+  #   components: [emax_weather]
+
+packages:
+  board: !include boards/esp32s3/tlora-t3s3-v1.yaml
+  network: !include packages/network_secrets.yaml
+  core: !include packages/core.yaml
+  # Neighbour slots: other Emax-protocol stations in range, one per slot.
+  # Remove these lines if you don't want them.
+  nb1: !include {file: packages/neighbour_slot.yaml, vars: {n: "1"}}
+  nb2: !include {file: packages/neighbour_slot.yaml, vars: {n: "2"}}
+  nb3: !include {file: packages/neighbour_slot.yaml, vars: {n: "3"}}

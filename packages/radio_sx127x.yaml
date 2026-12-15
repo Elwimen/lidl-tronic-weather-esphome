@@ -1,0 +1,34 @@
+# SX1276/77/78/79 (RFM95/96/98) set up for the Emax 433 MHz FSK frame.
+# vars: sck, miso, mosi, cs, rst, dio0
+# Needs substitution: frequency (main file).
+#
+# Same frame as radio_sx126x.yaml. NOT yet tested on SX127x hardware: the
+# settings follow the SX1262 ones, translated to the SX127x registers.
+
+spi:
+  clk_pin: ${sck}
+  mosi_pin: ${mosi}
+  miso_pin: ${miso}
+
+sx127x:
+  - id: radio
+    cs_pin: ${cs}
+    rst_pin: ${rst}
+    dio0_pin: ${dio0}
+    frequency: ${frequency}
+    modulation: FSK
+    packet_mode: true
+    bitsync: true
+    bitrate: 11111
+    deviation: 35kHz
+    # SX127x FSK bandwidth is single-sided: 83.3 kHz = +/-83 kHz around the
+    # carrier, for the +/-41 kHz signal plus crystal error of both ends.
+    bandwidth: 83_3kHz
+    shaping: NONE
+    preamble_detect: 2   # 2-byte preamble detector
+    preamble_polarity: 0xAA
+    sync_value: [0xCA, 0xCA, 0x54]
+    payload_length: 32
+    crc_enable: false
+    pa_pin: BOOST
+    rx_start: true
