@@ -42,6 +42,15 @@ is the right one. An 868/915 MHz board does receive 433 MHz, but its antenna and
 attenuate it: the T3-S3 868 MHz board with its stock antenna got the sensor at -85..-95 dBm,
 which works at house distances, with little margin. A 433 MHz antenna helps most.
 
+## XIAO nRF52840 + SX1262: BTHome instead of WiFi
+
+[nrf52-bthome/](nrf52-bthome/README.md) is a separate PlatformIO firmware (not ESPHome) for a
+Seeed XIAO nRF52840 with a Wio-SX1262. It uses the same decoder and radio settings and
+broadcasts the station as [BTHome v2](https://bthome.io/) BLE advertisements. Home Assistant's
+BTHome integration picks those up through any Bluetooth adapter or ESPHome Bluetooth proxy.
+Tested on a XIAO nRF52840 Sense + Wio-SX1262 receiving a HG11911. `tools/bthome_scan.py`
+reads BTHome devices from a PC's Bluetooth adapter, so no Home Assistant is needed.
+
 ## Flash from the browser
 
 [**esp-web-flasher**](https://elwimen.github.io/esp-web-flasher/) has ready-made images for
@@ -159,8 +168,10 @@ packages/neighbour_slot.yaml
 boards/                    generated board files, INDEX.md, skipped.txt
 tools/gen_boards.py        board generator
 tools/build_images.py      ready-made images and flasher.json (CI: .github/workflows/images.yml)
+tools/bthome_scan.py       BTHome BLE reader for a PC (uv run tools/bthome_scan.py)
 firmware/images.json       boards that get ready-made images
-tests/                     host test of the decoder
+tests/                     host tests of the decoder and the BTHome encoder
+nrf52-bthome/              XIAO nRF52840 + SX1262 firmware, BTHome over BLE (PlatformIO)
 weather-station.yaml       example configuration
 ```
 
@@ -169,6 +180,8 @@ weather-station.yaml       example configuration
 ```bash
 g++ -std=c++17 -Wall -Wextra -Icomponents/emax_weather -o tests/test_decode tests/test_decode.cpp
 tests/test_decode tests/vectors_synth.txt
+g++ -std=c++17 -Wall -Wextra -Icomponents/emax_weather -Inrf52-bthome/src -o tests/test_bthome tests/test_bthome.cpp
+tests/test_bthome tests/vectors_synth.txt
 ```
 
 `vectors_synth.txt` comes from decoder-215 readings re-encoded by `tests/make_vectors.py`; it checks
@@ -184,4 +197,5 @@ MIT, see [LICENSE](LICENSE).
 - Frame format and scaling: [rtl_433](https://github.com/merbanan/rtl_433) `src/devices/emax.c`.
 - Board pins: [Meshtastic firmware](https://github.com/meshtastic/firmware) `variants/`,
   [arduino-esp32](https://github.com/espressif/arduino-esp32) `variants/`.
-- Radio drivers: ESPHome `sx126x` and `sx127x` components.
+- Radio drivers: ESPHome `sx126x` and `sx127x` components; [RadioLib](https://github.com/jgromes/RadioLib) in `nrf52-bthome/`.
+- BLE format: [BTHome](https://bthome.io/).
