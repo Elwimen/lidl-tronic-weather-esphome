@@ -13,6 +13,6 @@
     {"id": "tlora-v2-1-1_6", "board": "esp32/tlora-v2-1-1_6.yaml", "name": "LilyGO T-LoRa V2.1-1.6 (SX1276)"},
     {"id": "station-g2", "board": "esp32s3/station-g2.yaml", "name": "B&Q Station G2"},
     {"id": "rak3312", "board": "esp32s3/rak3312.yaml", "name": "RAK3312 (WisBlock ESP32-S3)"},
-    {"id": "seeed-xiao-s3", "board": "esp32s3/seeed-xiao-s3.yaml", "name": "Seeed XIAO ESP32-S3 + Wio-SX1262"}
+    {"id": "seeed-xiao-s3", "board": "esp32s3/seeed-xiao-s3-wio-sx1262.yaml", "name": "Seeed XIAO ESP32-S3 + Wio-SX1262", "tested": true}
   ]
 }

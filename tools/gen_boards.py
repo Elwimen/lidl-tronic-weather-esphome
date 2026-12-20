@@ -37,6 +37,13 @@ ADC1 = {
     "esp32c3": set(range(0, 5)),
     "esp32c6": set(range(0, 7)),
 }
+# Hand-written board files in boards/ (the generator never writes them; listed
+# in INDEX.md after the generated ones): file, title, radio, OLED, notes.
+MANUAL = [
+    ("esp32s3/seeed-xiao-s3-wio-sx1262.yaml", "Seeed XIAO ESP32-S3 + Wio-SX1262 kit", "SX1262", "-",
+     "hand-written: the kit has no display (seeed-xiao-s3.yaml is the expansion-board build); "
+     "tested on hardware"),
+]
 # GPIOs without internal pull-ups.
 NO_PULLUP = {"esp32": set(range(34, 40))}
 # External RF front-ends (PA + LNA) and their receive levels, from the
@@ -546,6 +553,10 @@ def main():
         for fname, summ in sorted(made, key=lambda x: (x[1]["title"].lower(), x[0])):
             notes = "; ".join(summ["notes"]).replace("|", "/")
             f.write(f"| {summ['title']} | `{fname}` | {summ['chip']} | {summ['oled']} | {notes} |\n")
+        f.write("\nHand-written (not from Meshtastic, kept by the generator):\n\n")
+        f.write("| Board | File | Radio | OLED | Notes |\n|---|---|---|---|---|\n")
+        for fname, title, chip, oled, notes in MANUAL:
+            f.write(f"| {title} | `{fname}` | {chip} | {oled} | {notes} |\n")
         f.write(f"\nNot generated: see `skipped.txt` ({len(skipped)} variants: radios ESPHome "
                 "can't drive, such as SX1280/LR11xx/LR2021, or radio pins on an IO expander).\n")
     print(f"{len(made)} board files, {len(skipped)} variants skipped (boards/skipped.txt)")

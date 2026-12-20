@@ -22,12 +22,12 @@ What you get:
 | Part | State |
 |---|---|
 | Decoder (`emax_decode.h`) | Mirrors rtl_433 `src/devices/emax.c` (25.12). Host test: 1480 vectors, edge cases. |
-| SX1262 reception | Tested on a LilyGO T3-S3 (868 MHz version) receiving a Lidl TRONIC HG11911 at -85..-95 dBm. |
+| SX1262 reception | Tested on a LilyGO T3-S3 (868 MHz version) receiving a Lidl TRONIC HG11911 at -85..-95 dBm, and on a XIAO ESP32-S3 + Wio-SX1262 kit (stock 868/915 MHz antenna) at -100..-104 dBm. |
 | Temperature, humidity | Matched the station's base display once. |
 | Wind direction, gust, rain | Decoded as rtl_433 does; **not yet checked** against the base display. |
 | SX127x boards | Config validates and compiles; **not tested on hardware**. |
-| Ready-made images (13) | Built by CI for esp-web-flasher; only the T3-S3 image runs on tested hardware. |
-| Other boards (124 files) | Generated from Meshtastic; all pass `esphome config`. Compiled: T3-S3, Heltec V2.1 (SX1276), Heltec V4 (FEM), Heltec HT62 (ESP32-C3). Only the T3-S3 ran. |
+| Ready-made images (13) | Built by CI for esp-web-flasher; the T3-S3 and XIAO ESP32-S3 + Wio-SX1262 images use board files tested on hardware (the XIAO with a local build, not the CI image). |
+| Other boards (124 files) | Generated from Meshtastic; all pass `esphome config`. Compiled: T3-S3, Heltec V2.1 (SX1276), Heltec V4 (FEM), Heltec HT62 (ESP32-C3). Only the T3-S3 ran. Plus one hand-written file, `esp32s3/seeed-xiao-s3-wio-sx1262.yaml` (the XIAO kit, no display), which ran. |
 | Neighbour slots, temp/hum-only sensors | Tested in code only: no second Emax station was in range. |
 
 ## Hardware

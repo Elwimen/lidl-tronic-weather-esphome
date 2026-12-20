@@ -131,4 +131,10 @@ All files pass `esphome config`; the radio settings were tested on hardware only
 | unPhone | `esp32s3/unphone.yaml` | SX127x | - | display not supported here (TFT/e-paper); web UI and Home Assistant only |
 | visualizer-hub75 | `esp32s3/visualizer-hub75.yaml` | SX1262 | - | display not supported here (TFT/e-paper); web UI and Home Assistant only |
 
+Hand-written (not from Meshtastic, kept by the generator):
+
+| Board | File | Radio | OLED | Notes |
+|---|---|---|---|---|
+| Seeed XIAO ESP32-S3 + Wio-SX1262 kit | `esp32s3/seeed-xiao-s3-wio-sx1262.yaml` | SX1262 | - | hand-written: the kit has no display (seeed-xiao-s3.yaml is the expansion-board build); tested on hardware |
+
 Not generated: see `skipped.txt` (23 variants: radios ESPHome can't drive, such as SX1280/LR11xx/LR2021, or radio pins on an IO expander).
