@@ -57,6 +57,51 @@ void EmaxWeather::setup() {
       this->publish_station_text_("free - listening");
     }
   }
+  if (this->rain_stats_on_) {
+    this->rain_pref_ = global_preferences->make_preference<RainStats::State>(this->rain_pref_hash_);
+    RainStats::State state;
+    if (this->rain_pref_.load(&state))
+      this->rain_stats_.restore(state);
+    this->set_interval(30000, [this]() { this->update_rain_stats_(); });
+  }
+}
+
+void EmaxWeather::rain_received_(const EmaxReading &r, uint32_t now) {
+  // Without a fixed station or slot, frames of several stations mix here.
+  if (!this->rain_stats_on_ || !(this->fixed_ || this->auto_))
+    return;
+  if (this->rain_stats_.on_counter(r.id, r.rain_raw, now))
+    this->rain_pref_.save(&this->rain_stats_.state());
+  this->update_rain_stats_();
+}
+
+void EmaxWeather::update_rain_stats_() {
+  const uint32_t now = millis();
+  uint32_t month = 0;
+#ifdef USE_TIME
+  if (this->time_ != nullptr) {
+    const ESPTime t = this->time_->now();
+    if (t.is_valid())
+      month = RainStats::month_index(t.year, t.month);
+  }
+#endif
+  // save() only marks the value; ESPHome writes it to flash at most once per
+  // flash_write_interval (1 min by default).
+  if (this->rain_stats_.tick(now, month))
+    this->rain_pref_.save(&this->rain_stats_.state());
+#ifdef USE_SENSOR
+  if (this->rain_hour_ != nullptr) {
+    const float mm = this->rain_stats_.hour_valid(now) ? this->rain_stats_.hour_ticks() * RAIN_MM_PER_TICK : NAN;
+    if (std::isnan(mm) ? this->rain_hour_->has_state() && !std::isnan(this->rain_hour_->state)
+                       : !this->rain_hour_->has_state() || this->rain_hour_->state != mm)
+      this->rain_hour_->publish_state(mm);
+  }
+  if (this->rain_month_ != nullptr && month != 0 && this->rain_stats_.month_valid()) {
+    const float mm = this->rain_stats_.month_ticks() * RAIN_MM_PER_TICK;
+    if (!this->rain_month_->has_state() || this->rain_month_->state != mm)
+      this->rain_month_->publish_state(mm);
+  }
+#endif
 }
 
 void EmaxWeather::dump_config() {
@@ -185,23 +230,21 @@ void EmaxWeather::note_heard_(const EmaxReading &r, float rssi, uint32_t now) {
   *slot = {key, r.id, r.channel, emax_is_weather_station(r), r.temperature_c, r.humidity, rssi, now};
 }
 
-std::string EmaxWeather::heard_summary(size_t max_entries) {
+std::string EmaxWeather::heard_ids() {
   const uint32_t now = millis();
   std::vector<const Heard *> list;
   for (auto &h : heard_) {
     if (now - h.last_ms <= HEARD_KEEP_MS)
       list.push_back(&h);
   }
-  std::sort(list.begin(), list.end(), [](const Heard *a, const Heard *b) { return a->last_ms > b->last_ms; });
+  // By id, so the text only changes when a station comes or goes.
+  std::sort(list.begin(), list.end(), [](const Heard *a, const Heard *b) { return a->key < b->key; });
   if (list.empty())
     return "none yet";
   std::string out;
-  char buf[64];
-  for (size_t i = 0; i < list.size() && i < max_entries; i++) {
-    const Heard &h = *list[i];
-    snprintf(buf, sizeof(buf), "%s%u%s %.1fC %u%% %.0fdBm %us", out.empty() ? "" : "; ", h.id,
-             h.weather_station ? "" : " (T/H)", h.temperature_c, h.humidity, h.rssi,
-             (unsigned) ((now - h.last_ms) / 1000));
+  char buf[16];
+  for (const Heard *h : list) {
+    snprintf(buf, sizeof(buf), "%s%u%s", out.empty() ? "" : ", ", h->id, h->weather_station ? "" : " (T/H)");
     out += buf;
   }
   return out;
@@ -258,8 +301,8 @@ void EmaxWeather::on_packet(const std::vector<uint8_t> &packet, float rssi, floa
       for (auto *inst : instances_)
         free_slot |= inst->auto_ && !inst->assigned_;
       if (log_shared && !free_slot && !this->owned_by_anyone_(r))
-        ESP_LOGD(TAG, "Unassigned %s id %u ch %u (rssi %.1f) - no free slot", layout_name(r.layout), r.id, r.channel,
-                 rssi);
+        ESP_LOGD(TAG, "Unassigned %s id %u ch %u: %.1f C %u%% (rssi %.1f) - no free slot", layout_name(r.layout), r.id,
+                 r.channel, r.temperature_c, r.humidity, rssi);
       return;
     }
   }
@@ -283,6 +326,8 @@ void EmaxWeather::on_packet(const std::vector<uint8_t> &packet, float rssi, floa
   }
   ESP_LOGD(TAG, "  frame %s", hex);
   this->publish_(r, hex, rssi);
+  if (emax_is_weather_station(r))
+    this->rain_received_(r, now);
 }
 
 void EmaxWeather::publish_(const EmaxReading &r, const char *frame_hex, float rssi) {

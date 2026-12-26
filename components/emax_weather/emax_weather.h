@@ -24,7 +24,12 @@
 #include "esphome/components/text_sensor/text_sensor.h"
 #endif
 
+#ifdef USE_TIME
+#include "esphome/components/time/real_time_clock.h"
+#endif
+
 #include "emax_decode.h"
+#include "rain_stats.h"
 
 namespace esphome {
 namespace emax_weather {
@@ -68,9 +73,9 @@ class EmaxWeather : public Component
   // holds the new id lets it go.
   void change_station_id(uint16_t id);
 
-  // Stations heard recently (any id, both frame types), newest first:
-  // "234 4.9C 82% -86dBm 12s; 1A0 ..." - for a text sensor or the OLED.
-  static std::string heard_summary(size_t max_entries = 5);
+  // Ids of the stations heard in the last 30 min, "234, 416 (T/H)" - for a
+  // text sensor or the OLED.
+  static std::string heard_ids();
   struct Heard {
     uint32_t key;
     uint16_t id;
@@ -95,6 +100,15 @@ class EmaxWeather : public Component
   uint16_t get_station_id() const { return this->station_id_; }
   static const std::vector<EmaxWeather *> &instances() { return instances_; }
 
+  // Flash key of the rain statistics; also turns them on.
+  void set_rain_stats(uint32_t pref_hash) {
+    this->rain_stats_on_ = true;
+    this->rain_pref_hash_ = pref_hash;
+  }
+#ifdef USE_TIME
+  void set_time(time::RealTimeClock *t) { this->time_ = t; }
+#endif
+
 #ifdef USE_SENSOR
   void set_temperature_sensor(sensor::Sensor *s) { this->temperature_ = s; }
   void set_humidity_sensor(sensor::Sensor *s) { this->humidity_ = s; }
@@ -102,6 +116,8 @@ class EmaxWeather : public Component
   void set_wind_gust_sensor(sensor::Sensor *s) { this->wind_gust_ = s; }
   void set_wind_direction_sensor(sensor::Sensor *s) { this->wind_direction_ = s; }
   void set_rain_sensor(sensor::Sensor *s) { this->rain_ = s; }
+  void set_rain_hour_sensor(sensor::Sensor *s) { this->rain_hour_ = s; }
+  void set_rain_month_sensor(sensor::Sensor *s) { this->rain_month_ = s; }
   void set_uv_index_sensor(sensor::Sensor *s) { this->uv_index_ = s; }
   void set_illuminance_sensor(sensor::Sensor *s) { this->illuminance_ = s; }
   void set_rssi_sensor(sensor::Sensor *s) { this->rssi_ = s; }
@@ -131,6 +147,9 @@ class EmaxWeather : public Component
   void publish_station_text_(const char *text);
   void publish_(const EmaxReading &r, const char *frame_hex, float rssi);
 
+  void rain_received_(const EmaxReading &r, uint32_t now);
+  void update_rain_stats_();
+
   static std::vector<EmaxWeather *> instances_;
   struct Candidate {
     uint32_t key;
@@ -154,6 +173,13 @@ class EmaxWeather : public Component
   uint32_t n_bad_{0};
   float last_rssi_{NAN};
   EmaxReading last_reading_{};
+  bool rain_stats_on_{false};
+  uint32_t rain_pref_hash_{0};
+  ESPPreferenceObject rain_pref_;
+  RainStats rain_stats_;
+#ifdef USE_TIME
+  time::RealTimeClock *time_{nullptr};
+#endif
 
 #ifdef USE_SENSOR
   sensor::Sensor *temperature_{nullptr};
@@ -162,6 +188,8 @@ class EmaxWeather : public Component
   sensor::Sensor *wind_gust_{nullptr};
   sensor::Sensor *wind_direction_{nullptr};
   sensor::Sensor *rain_{nullptr};
+  sensor::Sensor *rain_hour_{nullptr};
+  sensor::Sensor *rain_month_{nullptr};
   sensor::Sensor *uv_index_{nullptr};
   sensor::Sensor *illuminance_{nullptr};
   sensor::Sensor *rssi_{nullptr};

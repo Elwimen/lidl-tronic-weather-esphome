@@ -25,6 +25,10 @@ jobs:
         run: |
           g++ -std=c++17 -Wall -Wextra -Werror -Icomponents/emax_weather -o tests/test_decode tests/test_decode.cpp
           tests/test_decode tests/vectors_synth.txt
+      - name: Rain statistics host test
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -Icomponents/emax_weather -o tests/test_rain tests/test_rain.cpp
+          tests/test_rain
 
   matrix:
     runs-on: ubuntu-latest

@@ -1,7 +1,10 @@
+import zlib
+
 import esphome.codegen as cg
-from esphome.components import sensor
+from esphome.components import sensor, time as time_
 import esphome.config_validation as cv
 from esphome.const import (
+    CONF_TIME_ID,
     DEVICE_CLASS_HUMIDITY,
     DEVICE_CLASS_ILLUMINANCE,
     DEVICE_CLASS_PRECIPITATION,
@@ -33,6 +36,8 @@ CONF_WIND_SPEED = "wind_speed"
 CONF_WIND_GUST = "wind_gust"
 CONF_WIND_DIRECTION = "wind_direction"
 CONF_RAIN = "rain"
+CONF_RAIN_HOUR = "rain_hour"
+CONF_RAIN_MONTH = "rain_month"
 CONF_UV_INDEX = "uv_index"
 CONF_ILLUMINANCE = "illuminance"
 CONF_RSSI = "rssi"
@@ -77,6 +82,20 @@ SENSORS = {
         device_class=DEVICE_CLASS_PRECIPITATION,
         state_class=STATE_CLASS_TOTAL_INCREASING,
     ),
+    # Rain in the last 60 minutes (rolling).
+    CONF_RAIN_HOUR: sensor.sensor_schema(
+        unit_of_measurement=UNIT_MILLIMETER,
+        accuracy_decimals=1,
+        device_class=DEVICE_CLASS_PRECIPITATION,
+        state_class=STATE_CLASS_MEASUREMENT,
+    ),
+    # Rain in the current calendar month; needs time_id.
+    CONF_RAIN_MONTH: sensor.sensor_schema(
+        unit_of_measurement=UNIT_MILLIMETER,
+        accuracy_decimals=1,
+        device_class=DEVICE_CLASS_PRECIPITATION,
+        state_class=STATE_CLASS_TOTAL_INCREASING,
+    ),
     # Only Emax-W6 type stations (frame byte 29 == 0x17) send these two.
     CONF_UV_INDEX: sensor.sensor_schema(
         icon="mdi:weather-sunny-alert",
@@ -110,9 +129,25 @@ SENSORS = {
     ),
 }
 
-CONFIG_SCHEMA = cv.Schema(
-    {cv.GenerateID(CONF_EMAX_WEATHER_ID): cv.use_id(EmaxWeather)}
-).extend({cv.Optional(key): schema for key, schema in SENSORS.items()})
+# Part of the flash key: raise it when RainStats::State (rain_stats.h) changes.
+RAIN_STATE_VERSION = 1
+
+
+def _validate(config):
+    if CONF_RAIN_MONTH in config and CONF_TIME_ID not in config:
+        raise cv.Invalid(f"{CONF_RAIN_MONTH} needs {CONF_TIME_ID}")
+    return config
+
+
+CONFIG_SCHEMA = cv.All(
+    cv.Schema(
+        {
+            cv.GenerateID(CONF_EMAX_WEATHER_ID): cv.use_id(EmaxWeather),
+            cv.Optional(CONF_TIME_ID): cv.use_id(time_.RealTimeClock),
+        }
+    ).extend({cv.Optional(key): schema for key, schema in SENSORS.items()}),
+    _validate,
+)
 
 
 async def to_code(config):
@@ -121,3 +156,8 @@ async def to_code(config):
         if key in config:
             sens = await sensor.new_sensor(config[key])
             cg.add(getattr(hub, f"set_{key}_sensor")(sens))
+    if CONF_RAIN_HOUR in config or CONF_RAIN_MONTH in config:
+        key = f"emax_weather:rain{RAIN_STATE_VERSION}:{config[CONF_EMAX_WEATHER_ID].id}"
+        cg.add(hub.set_rain_stats(zlib.crc32(key.encode())))
+    if CONF_TIME_ID in config:
+        cg.add(hub.set_time(await cg.get_variable(config[CONF_TIME_ID])))

@@ -36,6 +36,7 @@ struct EmaxReading {
   uint8_t humidity{0};
   float wind_avg_km_h{0};
   uint16_t wind_dir_deg{0};
+  uint16_t rain_raw{0};  // running counter, 0.2 mm per tick
   float rain_mm{0};
   EmaxLayout layout{EmaxLayout::UNKNOWN};
   float wind_max_km_h{0};  // valid for GUST layout
@@ -79,8 +80,8 @@ inline EmaxStatus emax_decode(const uint8_t *b, size_t len, EmaxReading &r) {
   const int wind_raw = (((b[7] - 1) & 0xFF) << 8) | ((b[8] - 1) & 0xFF);
   r.wind_avg_km_h = wind_raw * 0.2f;
   r.wind_dir_deg = (((b[9] - 1) & 0x0F) << 8) | ((b[10] - 1) & 0xFF);
-  const int rain_raw = (((b[11] - 1) & 0xFF) << 8) | ((b[12] - 1) & 0xFF);
-  r.rain_mm = rain_raw * 0.2f;
+  r.rain_raw = (((b[11] - 1) & 0xFF) << 8) | ((b[12] - 1) & 0xFF);
+  r.rain_mm = r.rain_raw * 0.2f;
 
   if (b[29] == 0x17) {
     r.layout = EmaxLayout::UV_LUX;

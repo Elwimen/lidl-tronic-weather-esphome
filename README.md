@@ -8,8 +8,8 @@ the sensor's 2-FSK frames itself: no RTL-SDR, no rtl_433, no MQTT bridge. **Rece
 What you get:
 
 - **Home Assistant** entities through the ESPHome API: temperature, humidity, dew point, wind speed,
-  gust, direction (degrees and compass), rain total, sensor battery, 433 MHz RSSI, time since the
-  last frame.
+  gust, direction (degrees and compass), rain (total, last hour, this month), sensor battery,
+  433 MHz RSSI, time since the last frame.
 - **Web UI** on the device (ESPHome web server v3, served locally, no internet needed), grouped
   into Weather / Outdoor sensor / Display / Receiver.
 - **OLED pages** on boards with a 128x64 SSD1306/SH1106: overview, wind compass, neighbour stations,
@@ -62,8 +62,8 @@ Then:
 1. Join the WiFi access point **weather-station-xxxxxx** (no password); a page opens to pick
    your WiFi (or send WiFi over USB with Improv serial).
 2. Open **http://weather-station-xxxxxx.local/** (or the IP from your router). Under *Outdoor
-   sensor*, **Stations heard** lists every Emax station in range with its temperature; find yours
-   by comparing with the base display and enter its id in **Station id**. It's kept across reboots.
+   sensor*, **Stations heard** lists the id of every Emax station in range; enter yours in **Station id**
+   (more than one id: see [Finding your station id](#finding-your-station-id)). It's kept across reboots.
 3. Home Assistant discovers the device (ESPHome integration).
 
 The ready-made images have no API encryption and no OTA password (like other ready-made ESPHome
@@ -97,12 +97,29 @@ finds the device by itself (ESPHome integration) and asks for `weather_api_key`.
 ### Finding your station id
 
 The id is a 12-bit number the sensor picks at power-up; it can change after a battery swap or
-re-pairing. The **Stations heard** sensor (web UI, Home Assistant, diagnostic) lists every
-station heard in the last 30 minutes, e.g. `234 4.9C 82% -86dBm 12s; 1A0 (T/H) 21.0C 40% -97dBm 25s`.
-Compare the temperature with your base display, then set **Station id** (web UI or Home
-Assistant). The value is stored in flash; `station_id` in the YAML is only the default for a
+re-pairing. The **Stations heard** sensor (web UI, Home Assistant, diagnostic) lists the
+ids heard in the last 30 minutes, e.g. `234, 416 (T/H)` (T/H = temperature/humidity-only sensor).
+Set yours as **Station id** (web UI or Home Assistant). With more than one id, compare the
+temperatures with your base display: the log in the web UI shows them for stations that no slot
+holds, and the neighbour slots show them for the rest. The value is stored in flash; `station_id` in the YAML is only the default for a
 fresh device. A neighbour slot that had already taken that id lets it go. rtl_433 (`-R 215`)
 shows the same id.
+
+## Rain
+
+| Entity | Meaning |
+|---|---|
+| Rain total | The sensor's own running counter; restarts when its batteries are changed. |
+| Rain last hour | Rolling 60 minutes. Starts at 0 after a reboot; unknown after an hour without frames. |
+| Rain this month | Calendar month, kept in flash. The first month counts from when this firmware was installed. |
+
+Rain that fell while the receiver was off is added to the month, not to the last hour. A new
+counter value counts once the next frame agrees with it (about 30 s later), so a single corrupted
+frame adds nothing. After a change of station id the month goes on from the new counter.
+
+The month needs a clock: SNTP (internet) or Home Assistant. It changes at local midnight in the
+time zone of Home Assistant (2026.3 or newer), or else of the computer that built the firmware
+(UTC for the ready-made images).
 
 ## Neighbour slots
 
@@ -159,6 +176,7 @@ Don't edit board files by hand; to adjust one, copy it next to your config or ov
 ```
 components/emax_weather/   ESPHome external component (C++ + Python)
   emax_decode.h            pure decoder, no ESPHome dependency
+  rain_stats.h             rain last hour / this month, no ESPHome dependency
 packages/core.yaml         web UI, station entities, Station id, Stations heard
 packages/network_secrets.yaml  WiFi/API key/OTA password from secrets.yaml (own builds)
 packages/network_open.yaml     captive portal + Improv, no secrets (ready-made images)
@@ -170,7 +188,7 @@ tools/gen_boards.py        board generator
 tools/build_images.py      ready-made images and flasher.json (CI: .github/workflows/images.yml)
 tools/bthome_scan.py       BTHome BLE reader for a PC (uv run tools/bthome_scan.py)
 firmware/images.json       boards that get ready-made images
-tests/                     host tests of the decoder and the BTHome encoder
+tests/                     host tests of the decoder, the rain statistics and the BTHome encoder
 nrf52-bthome/              XIAO nRF52840 + SX1262 firmware, BTHome over BLE (PlatformIO)
 weather-station.yaml       example configuration
 ```
@@ -180,6 +198,8 @@ weather-station.yaml       example configuration
 ```bash
 g++ -std=c++17 -Wall -Wextra -Icomponents/emax_weather -o tests/test_decode tests/test_decode.cpp
 tests/test_decode tests/vectors_synth.txt
+g++ -std=c++17 -Wall -Wextra -Icomponents/emax_weather -o tests/test_rain tests/test_rain.cpp
+tests/test_rain
 g++ -std=c++17 -Wall -Wextra -Icomponents/emax_weather -Inrf52-bthome/src -o tests/test_bthome tests/test_bthome.cpp
 tests/test_bthome tests/vectors_synth.txt
 ```

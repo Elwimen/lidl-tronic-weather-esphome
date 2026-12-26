@@ -37,9 +37,23 @@ emax_weather:
     station_id: ${station_id}
     repeat_window: 5s
 
+# Clock for "Rain this month". Either source is enough: SNTP needs internet,
+# Home Assistant (2026.3 or newer) also sends its time zone. Until it does, the
+# zone is that of the computer that built the firmware (UTC for the ready-made
+# images). To set it by hand, set it on both, e.g. in weather-station.yaml:
+#   time:
+#     - {id: !extend sntp_time, timezone: Europe/Berlin}
+#     - {id: !extend ha_time, timezone: Europe/Berlin}
+time:
+  - platform: sntp
+    id: sntp_time
+  - platform: homeassistant
+    id: ha_time
+
 sensor:
   - platform: emax_weather
     emax_weather_id: station
+    time_id: sntp_time
     temperature:
       id: out_temp
       name: Outdoor temperature
@@ -68,6 +82,14 @@ sensor:
       id: rain_total
       name: Rain total
       web_server: {sorting_group_id: grp_weather, sorting_weight: 8}
+    rain_hour:
+      id: rain_hour
+      name: Rain last hour
+      web_server: {sorting_group_id: grp_weather, sorting_weight: 9}
+    rain_month:
+      id: rain_month
+      name: Rain this month
+      web_server: {sorting_group_id: grp_weather, sorting_weight: 10}
     rssi:
       id: rx_rssi
       name: 433 MHz RSSI
@@ -151,7 +173,7 @@ text_sensor:
     icon: mdi:compass-outline
     web_server: {sorting_group_id: grp_weather, sorting_weight: 7}
 
-  # Every Emax station heard in the last 30 min: pick yours for Station id.
+  # Ids of the Emax stations heard in the last 30 min, to find your Station id.
   - platform: template
     id: stations_heard
     name: Stations heard
@@ -159,7 +181,7 @@ text_sensor:
     entity_category: diagnostic
     update_interval: 30s
     web_server: {sorting_group_id: grp_sensor, sorting_weight: 9}
-    lambda: return esphome::emax_weather::EmaxWeather::heard_summary();
+    lambda: return esphome::emax_weather::EmaxWeather::heard_ids();
 
   - platform: wifi_info
     ip_address:
@@ -173,8 +195,8 @@ text_sensor:
     web_server: {sorting_group_id: grp_device, sorting_weight: 4}
 
 number:
-  # Your outdoor unit's id, from "Stations heard" (compare the temperature
-  # with your base display). Kept in flash; the YAML value is the default.
+  # Your outdoor unit's id, from "Stations heard" (several ids: the log
+  # shows each one's temperature). Kept in flash; the YAML value is the default.
   - platform: template
     id: station_id_number
     name: Station id

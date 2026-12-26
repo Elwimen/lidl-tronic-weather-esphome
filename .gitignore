@@ -3,5 +3,6 @@
 __pycache__/
 *.pyc
 /tests/test_decode
+/tests/test_rain
 /firmware/build/
 /tests/test_bthome
